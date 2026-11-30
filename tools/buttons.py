@@ -414,31 +414,13 @@ def classic_button(top, bottom, bottom_color=MAROON, shift=0):
 
 
 
-# "Powered by" in script. The pixels come from the Lobster typeface (SIL Open Font
-# License) at 12 px, and are kept here, thus the script needs no font file.
-CURSIVE = """
-..####...............................................
-.#.#.##...............................##...##........
-####..#...............................##...##........
-#.##.##.###..##.####.###..#######..#####...####.##.##
-..##.#..######.##..#.#.#.##.###.#..#..##..##.####.##.
-..###..##.####.##..###.#.##..##.#.##.##...##.####.##.
-..##...##.####.##.#.###..##..###..##.##...##.####.##.
-.##....##.#.#######.##..###..##..###.##...##.#.#####.
-.##....###..######..####.#...####.#####...###..####..
-................................................###..
-...............................................#.##..
-................................................##...
-""".split()
+def draw_powered(img, x, y, color):
+    """Draw "Powered by" in the large sans-serif font, with its top left corner at (x, y).
 
-
-def draw_cursive(img, x, y, color):
-    """Draw "Powered by" in script with its top left corner at (x, y)."""
-    px = img.load()
-    for r, row in enumerate(CURSIVE):
-        for k, bit in enumerate(row):
-            if bit == "#":
-                px[x + k, y + r] = rgb(color) if isinstance(color, str) else color
+    The space between the words is 2 pixels, thus the text fills the text column (54 pixels).
+    """
+    x = draw_text(img, x, y, "Powered", LARGE, color)
+    draw_text(img, x + 3, y, "by", LARGE, color)
 
 
 def draw_name(img, y, color, shadow):
@@ -509,7 +491,7 @@ def powered_anim(classic=False):
 
     def card_a(img):
         """Draw "Powered by" in the middle of the text column."""
-        draw_cursive(img, TX, mid - len(CURSIVE) // 2, script)
+        draw_powered(img, TX, mid - 4, script)
 
     def card_b(img, phase):
         """Draw "D-Modem" and the carrier below it."""
@@ -520,15 +502,15 @@ def powered_anim(classic=False):
 
 
 def powered_static(classic=False):
-    """Return the static "powered by D-Modem" button: "Powered by" in script above "D-Modem"."""
+    """Return the static "powered by D-Modem" button: "Powered by" above "D-Modem"."""
     if classic:
         img = classic_base()
-        draw_cursive(img, TX, 3, DARK)
+        draw_powered(img, TX, 4, DARK)
         draw_name(img, 16, NAVY, LIGHT)
     else:
         img = base(RED)
         put_mark(img, RED)
-        draw_cursive(img, TX, 2, text_accent(RED))
+        draw_powered(img, TX, 4, text_accent(RED))
         draw_name(img, 16, INK, BG)
     return img
 
