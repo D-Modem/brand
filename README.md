@@ -18,7 +18,7 @@ behind it is a QAM constellation.
 | `social/<repo>.png` (1280×640) | GitHub social preview for each repo; `social/suite.png` for the organization |
 | `banner/<repo>.png` (1280×320), `@2x` (2560×640) | README header for each repo; `banner/suite.png` for the org profile and website |
 | `app-icon/ic_launcher.svg`, `play-store.png` (512px) | Android app launcher icon and Play Store icon |
-| `buttons/*.png`, `*.gif` (88×31) | Web buttons, for example "powered by D-Modem" ([docs/buttons.md](docs/buttons.md)) |
+| `buttons/*.png`, `*.gif` (88×31) | Web buttons: "powered by D-Modem", "dial in" and D-Modem ([docs/buttons.md](docs/buttons.md)) |
 
 ## Quick start
 

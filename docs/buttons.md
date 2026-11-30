@@ -15,15 +15,9 @@ suite.
 | ![powered by D-Modem, classic](../buttons/powered-by-d-modem-classic.png) | `buttons/powered-by-d-modem-classic.png` | The same button, not animated. |
 | ![D-Modem, classic](../buttons/D-Modem-classic.png) | `buttons/D-Modem-classic.png` | A link to the softmodem, in the classic style |
 | ![D-Modem](../buttons/D-Modem.png) | `buttons/D-Modem.png` | A link to the softmodem |
-| ![app](../buttons/app.png) | `buttons/app.png` | A link to the app |
-| ![gui](../buttons/gui.png) | `buttons/gui.png` | A link to the desktop GUI |
-| ![hardware](../buttons/hardware.png) | `buttons/hardware.png` | A link to the hardware |
-| ![login](../buttons/login.png) | `buttons/login.png` | A link to the login |
-| ![bbs](../buttons/bbs.png) | `buttons/bbs.png` | A link to the BBS |
-| ![brand](../buttons/brand.png) | `buttons/brand.png` | A link to this repository |
 
 Each button has the mark on the left and the spine on the left edge in the
-colour of the Book of the repository ([palette](palette.md)). The bottom
+colour of the Red Book ([palette](palette.md)). The bottom
 row has the carrier wave of the banners. The "dial in" button uses the
 `#3dff9a` terminal green.
 
@@ -31,9 +25,6 @@ The classic buttons have the style of the web buttons of the 1990s: a grey
 (`#c0c0c0`) face with a raised bevel of 2 pixels, and the mark in a sunken
 dark box. The name is navy (`#000080`) with a white highlight. The small
 text and the carrier are maroon (`#800000`).
-
-A support library, for example go3270, does not get a Book. Thus it does
-not get a button.
 
 ## How to put a button on a page
 
@@ -57,9 +48,6 @@ file. Thus the output is the same on each computer.
     python3 tools/buttons.py
     python3 tools/buttons.py --sheet preview.png    # also a preview sheet at 1x and 3x
 
-The colours come from `tools/gen.py`. The small line at the bottom of each
-repository button is in `TAGS` at the top of `tools/buttons.py`. To add a
-button for a new repository, add the repository to `REPOS` in
-`tools/gen.py`, then add a line to `TAGS`. The text must fit in the button.
+The colours come from `tools/gen.py`. The text must fit in the button.
 If the text is too wide, the script stops and shows the number of pixels
 to remove.
