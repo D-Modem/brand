@@ -121,14 +121,20 @@ def text_width(text, font, bold=False):
     return total - 1
 
 
-def draw_text(img, x, y, text, font, color, bold=False, shadow=None):
+def slant(r, italic):
+    """Return how many pixels row r of a large glyph moves to the right in italic (0 if not italic)."""
+    return (6 - r) // 3 if italic else 0
+
+
+def draw_text(img, x, y, text, font, color, bold=False, shadow=None, italic=False):
     """Draw text at (x, y) with a bitmap font. Bold draws each glyph two times, 1 pixel apart.
 
+    Italic moves the top rows of each glyph to the right: 2 pixels at the top, 0 at the baseline.
     shadow is a colour for a 1-pixel shadow to the bottom right, or None.
     The text must fit in the button; if it does not, the script stops.
     Return the x position after the text.
     """
-    end = x + text_width(text, font, bold) + (1 if shadow else 0)
+    end = x + text_width(text, font, bold) + (1 if shadow else 0) + slant(0, italic)
     if end > W - 2:
         raise SystemExit(f"text {text!r} is {end - (W - 2)} pixels too wide")
     px = img.load()
@@ -142,7 +148,7 @@ def draw_text(img, x, y, text, font, color, bold=False, shadow=None):
                 for k, bit in enumerate(row):
                     if bit == "#":
                         for b in ((0, 1) if double else (0,)):
-                            xx, yy = cx + k + b + dx, y + r + dy
+                            xx, yy = cx + k + b + dx + slant(r, italic), y + r + dy
                             if 0 <= xx < img.width and 0 <= yy < img.height:
                                 px[xx, yy] = c
             cx += len(rows[0]) + (1 if double else 0) + 1
@@ -307,17 +313,6 @@ def repo_button(name):
 RED = REPOS["D-Modem"]["color"]
 
 
-def powered_frame(t, frames):
-    """Return frame t of the animated "powered by D-Modem" button.
-
-    The carrier at the bottom moves to the left and the stripes of the D move down.
-    """
-    img = base(RED)
-    put_mark(img, RED, shift=round(t * 19 / frames) if frames > 1 else 0)
-    text_block(img, "POWERED BY", "D-Modem", None, RED)
-    draw_carrier(img, TX, W - 2, 25, RED, phase=t * 8 / frames * 2, period=8, amp=2)
-    return img
-
 
 def dial_script():
     """Return the frames of the "dial in" button as (top, name, bottom, name colour, handshake, ms) tuples."""
@@ -418,13 +413,123 @@ def classic_button(top, bottom, bottom_color=MAROON, shift=0):
     return img
 
 
-def classic_powered_frame(t, frames):
-    """Return frame t of the animated grey "powered by D-Modem" button.
 
-    The stripes of the D move down and a red carrier moves to the left below the name.
+# "Powered by" in script. The pixels come from the Lobster typeface (SIL Open Font
+# License) at 12 px, and are kept here, thus the script needs no font file.
+CURSIVE = """
+..####...............................................
+.#.#.##...............................##...##........
+####..#...............................##...##........
+#.##.##.###..##.####.###..#######..#####...####.##.##
+..##.#..######.##..#.#.#.##.###.#..#..##..##.####.##.
+..###..##.####.##..###.#.##..##.#.##.##...##.####.##.
+..##...##.####.##.#.###..##..###..##.##...##.####.##.
+.##....##.#.#######.##..###..##..###.##...##.#.#####.
+.##....###..######..####.#...####.#####...###..####..
+................................................###..
+...............................................#.##..
+................................................##...
+""".split()
+
+
+def draw_cursive(img, x, y, color):
+    """Draw "Powered by" in script with its top left corner at (x, y)."""
+    px = img.load()
+    for r, row in enumerate(CURSIVE):
+        for k, bit in enumerate(row):
+            if bit == "#":
+                px[x + k, y + r] = rgb(color) if isinstance(color, str) else color
+
+
+def draw_name(img, y, color, shadow):
+    """Draw "D-Modem" in large bold at row y, with "Modem" in italic."""
+    x = draw_text(img, TX, y, "D-", LARGE, color, bold=True, shadow=shadow)
+    draw_text(img, x + 1, y, "Modem", LARGE, color, bold=True, shadow=shadow, italic=True)
+
+
+def scroll(a, b, s, top, bottom):
+    """Return a frame of the text column that moves up: a goes out at the top and b comes in at the bottom.
+
+    a and b are full buttons. s is the number of pixels that the text moved (0 shows a, the height
+    of the column shows b). Only rows top..bottom of the text column change.
     """
-    img = classic_button("POWERED BY", None, shift=round(t * 19 / frames))
-    draw_carrier(img, TX, W - 3, 25, rgb(MAROON), phase=t * 8 / frames * 2, period=8, amp=2)
+    out = a.copy()
+    n = bottom - top + 1
+    for y in range(top, bottom + 1):
+        k = y - top + s
+        src, sy = (a, top + k) if k < n else (b, top + k - n)
+        out.paste(src.crop((TX, sy, W - 2, sy + 1)), (TX, y))
+    return out
+
+
+def ticker(blank, card_a, card_b, top, bottom):
+    """Return (frames, durations) for the "powered by" animation.
+
+    "Powered by" stays, moves up to show "D-Modem" with a moving carrier, then "D-Modem"
+    moves up and "Powered by" comes back from below. blank() returns a button with no text.
+    card_a(img) draws "Powered by" on it; card_b(img, phase) draws "D-Modem" and the carrier.
+    """
+    a = blank()
+    card_a(a)
+
+    def b(phase=0.0):
+        """Return the "D-Modem" card with the carrier at this phase."""
+        img = blank()
+        card_b(img, phase)
+        return img
+
+    frames, ms = [a], [1400]
+    n = bottom - top + 1
+    for s in range(1, n):
+        frames.append(scroll(a, b(), s, top, bottom))
+        ms.append(30)
+    for t in range(32):
+        frames.append(b(t / 2))
+        ms.append(80)
+    for s in range(1, n):
+        frames.append(scroll(b(16.0), a, s, top, bottom))
+        ms.append(30)
+    return frames, ms
+
+
+def powered_anim(classic=False):
+    """Return (frames, durations) of the animated "powered by D-Modem" button, dark or classic."""
+    if classic:
+        blank, top, bottom = classic_base, 2, H - 3
+        script, name, shadow, wave = DARK, NAVY, LIGHT, MAROON
+    else:
+        def blank():
+            """Return the dark button with the mark and no text."""
+            img = base(RED)
+            put_mark(img, RED)
+            return img
+        top, bottom = 1, H - 2
+        script, name, shadow, wave = text_accent(RED), INK, BG, RED
+    mid = (top + bottom) // 2
+
+    def card_a(img):
+        """Draw "Powered by" in the middle of the text column."""
+        draw_cursive(img, TX, mid - len(CURSIVE) // 2, script)
+
+    def card_b(img, phase):
+        """Draw "D-Modem" and the carrier below it."""
+        draw_name(img, mid - 6, name, shadow)
+        draw_carrier(img, TX, W - 3, mid + 7, rgb(wave), phase=phase, period=8, amp=2)
+
+    return ticker(blank, card_a, card_b, top, bottom)
+
+
+def powered_static(classic=False):
+    """Return the static "powered by D-Modem" button: "Powered by" in script above "D-Modem"."""
+    if classic:
+        img = classic_base()
+        draw_cursive(img, TX, 3, DARK)
+        draw_name(img, 16, NAVY, LIGHT)
+    else:
+        img = base(RED)
+        put_mark(img, RED)
+        draw_cursive(img, TX, 2, text_accent(RED))
+        draw_name(img, 16, INK, BG)
     return img
 
 
@@ -438,20 +543,22 @@ def build():
         img.save(os.path.join(OUT, fn))
         made.append((fn, img, name))
 
-    frames = [powered_frame(t, 24) for t in range(24)]
-    save_gif(os.path.join(OUT, "powered-by-d-modem.gif"), frames, [70] * 24)
-    frames[0].save(os.path.join(OUT, "powered-by-d-modem.png"))
-    made.append(("powered-by-d-modem.gif", frames[0], "powered by (GIF)"))
+    frames, ms = powered_anim()
+    save_gif(os.path.join(OUT, "powered-by-d-modem.gif"), frames, ms)
+    img = powered_static()
+    img.save(os.path.join(OUT, "powered-by-d-modem.png"))
+    made.append(("powered-by-d-modem.png", img, "powered by"))
 
     script = dial_script()
     frames = [dial_frame(s) for s in script]
     save_gif(os.path.join(OUT, "dial-in.gif"), frames, [s[-1] for s in script])
     made.append(("dial-in.gif", frames[-1], "dial in (GIF)"))
 
-    frames = [classic_powered_frame(t, 24) for t in range(24)]
-    save_gif(os.path.join(OUT, "powered-by-d-modem-classic.gif"), frames, [70] * 24)
-    frames[0].save(os.path.join(OUT, "powered-by-d-modem-classic.png"))
-    made.append(("powered-by-d-modem-classic.gif", frames[0], "powered by, classic (GIF)"))
+    frames, ms = powered_anim(classic=True)
+    save_gif(os.path.join(OUT, "powered-by-d-modem-classic.gif"), frames, ms)
+    img = powered_static(classic=True)
+    img.save(os.path.join(OUT, "powered-by-d-modem-classic.png"))
+    made.append(("powered-by-d-modem-classic.png", img, "powered by, classic"))
 
     img = classic_button("OPEN SOURCE", "V.92 OVER SIP")
     img.save(os.path.join(OUT, "D-Modem-classic.png"))
