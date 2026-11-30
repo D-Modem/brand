@@ -18,10 +18,11 @@ behind it is a QAM constellation.
 | `social/<repo>.png` (1280×640) | GitHub social preview for each repo; `social/suite.png` for the organization |
 | `banner/<repo>.png` (1280×320), `@2x` (2560×640) | README header for each repo; `banner/suite.png` for the org profile and website |
 | `app-icon/ic_launcher.svg`, `play-store.png` (512px) | Android app launcher icon and Play Store icon |
+| `buttons/*.png`, `*.gif` (88×31) | Web buttons, for example "powered by D-Modem" ([docs/buttons.md](docs/buttons.md)) |
 
 ## Quick start
 
-    python3 tools/gen.py && python3 tools/app_icon.py && node tools/render.js
+    python3 tools/gen.py && python3 tools/app_icon.py && node tools/render.js && python3 tools/buttons.py
 
 This command generates again each SVG and PNG. `python3 tools/art.py <repo>` makes the banner and social preview of one repository ([docs/assets.md](docs/assets.md)).
 
@@ -33,6 +34,7 @@ The documentation is also a website, [d-modem.github.io/brand](https://d-modem.g
 - [README template](docs/readme-template.md): the landing page that the README of each repository follows
 - [Palette, type and the app icon](docs/palette.md)
 - [Assets](docs/assets.md): previews, upload to GitHub, how to generate the images again
+- [88x31 buttons](docs/buttons.md): web buttons for your site, and how to make them again
 - [Sites](docs/sites.md): the shared theme and workflow of the GitHub Pages site of each repository
 - [Documentation style](docs/STYLE.md): the rules for ASD-STE100 Simplified Technical English
 
