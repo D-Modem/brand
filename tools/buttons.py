@@ -378,6 +378,56 @@ def save_gif(path, frames, durations):
                 disposal=1)
 
 
+# The "classic" style: a grey button with a raised bevel, as the web buttons of the 1990s.
+GREY, LIGHT, SHADE, DARK = "#c0c0c0", "#ffffff", "#808080", "#000000"
+NAVY, MAROON = "#000080", "#800000"
+
+
+def bevel(img, x0, y0, x1, y1, raised=True):
+    """Draw a 2-pixel bevel on the box (x0, y0)-(x1, y1): raised, or sunken if raised is False."""
+    d = ImageDraw.Draw(img)
+    hi, hi2, lo, lo2 = (LIGHT, "#dfdfdf", DARK, SHADE) if raised else (SHADE, DARK, LIGHT, "#dfdfdf")
+    d.line([(x0, y1), (x0, y0), (x1, y0)], fill=rgb(hi))
+    d.line([(x0 + 1, y1 - 1), (x0 + 1, y0 + 1), (x1 - 1, y0 + 1)], fill=rgb(hi2))
+    d.line([(x0, y1), (x1, y1), (x1, y0)], fill=rgb(lo))
+    d.line([(x0 + 1, y1 - 1), (x1 - 1, y1 - 1), (x1 - 1, y0 + 1)], fill=rgb(lo2))
+
+
+def classic_base(shift=0):
+    """Return a grey classic button with a raised bevel and the mark in a sunken dark box."""
+    img = Image.new("RGB", (W, H), rgb(GREY))
+    bevel(img, 0, 0, W - 1, H - 1)
+    x, y, size = 4, 3, 25
+    ImageDraw.Draw(img).rectangle([x, y, x + size - 1, y + size - 1], fill=rgb(BG))
+    bevel(img, x, y, x + size - 1, y + size - 1, raised=False)
+    h = 19
+    w = math.ceil(288 * h / 338)
+    draw_mark(img, x + (size - w) // 2 + 1, y + (size - h) // 2, h, shift=shift)
+    return img
+
+
+def classic_button(top, bottom, bottom_color=MAROON, shift=0):
+    """Return a grey classic button: a small top line, "D-Modem" embossed, and a small bottom line."""
+    img = classic_base(shift)
+    if top:
+        draw_text(img, TX, 4, top, SMALL, DARK)
+    # Embossed name: a white highlight 1 pixel down and right, then the name in navy.
+    draw_text(img, TX, 11, "D-Modem", LARGE, NAVY, bold=True, shadow=LIGHT)
+    if bottom:
+        draw_text(img, TX, 22, bottom, SMALL, bottom_color)
+    return img
+
+
+def classic_powered_frame(t, frames):
+    """Return frame t of the animated grey "powered by D-Modem" button.
+
+    The stripes of the D move down and a red carrier moves to the left below the name.
+    """
+    img = classic_button("POWERED BY", None, shift=round(t * 19 / frames))
+    draw_carrier(img, TX, W - 3, 25, rgb(MAROON), phase=t * 8 / frames * 2, period=8, amp=2)
+    return img
+
+
 def build():
     """Make each button in buttons/. Return a list of (file name, first frame, label) for the preview."""
     os.makedirs(OUT, exist_ok=True)
@@ -397,6 +447,15 @@ def build():
     frames = [dial_frame(s) for s in script]
     save_gif(os.path.join(OUT, "dial-in.gif"), frames, [s[-1] for s in script])
     made.append(("dial-in.gif", frames[-1], "dial in (GIF)"))
+
+    frames = [classic_powered_frame(t, 24) for t in range(24)]
+    save_gif(os.path.join(OUT, "powered-by-d-modem-classic.gif"), frames, [70] * 24)
+    frames[0].save(os.path.join(OUT, "powered-by-d-modem-classic.png"))
+    made.append(("powered-by-d-modem-classic.gif", frames[0], "powered by, classic (GIF)"))
+
+    img = classic_button("OPEN SOURCE", "V.92 OVER SIP")
+    img.save(os.path.join(OUT, "D-Modem-classic.png"))
+    made.append(("D-Modem-classic.png", img, "D-Modem, classic"))
     return made
 
 
