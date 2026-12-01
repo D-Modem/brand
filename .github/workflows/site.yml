@@ -41,6 +41,11 @@ on:
         type: string
         default: main
 
+# The build job only reads the repository. The deploy job sets its own
+# permissions (pages: write, id-token: write).
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
