@@ -51,6 +51,5 @@ Then the link operates from all repositories, the wiki and the Pages sites.
 | modemmenu | dmodem-login |
 | D-Modem/menu, the menu repository | D-Modem/login, the login repository |
 
-Some paths already have an old name (for example, the `external/d-modem-re`
-submodule directory of the app). These paths can keep the old name until
+Some paths can have an old name. These paths can keep the old name until
 someone renames them. The text around them uses the current name.
