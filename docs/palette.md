@@ -20,7 +20,7 @@ repository.
 
 Purple (DDCD) and Beige (Photo CD) are available for a future core
 repository. A support library, for example
-[go3270](https://github.com/D-Modem/go3270), does not get a Book.
+[go-ibmterm](https://github.com/D-Modem/go-ibmterm), does not get a Book.
 
 Neutrals: background `#0a0f1c`, panel `#121a2e`, text `#e8f0ff`, muted
 `#7f8bab`. Type: Sauce Code Pro, the [Nerd Fonts](https://www.nerdfonts.com/) build of
