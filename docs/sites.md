@@ -34,7 +34,7 @@ the only location of this data. The list gives:
 
 Put only the core repositories in the list. A repository that is not in the
 list can have a site, but the bar and the home page do not show it. A
-support library, for example go3270, is not a core repository. Its site
+support library, for example go-ibmterm, is not a core repository. Its site
 has the carrier green as its accent.
 
 Each entry has these keys:

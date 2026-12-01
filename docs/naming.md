@@ -12,7 +12,7 @@ Use these names in READMEs, docs, wiki pages, UI text and commit messages.
 | pico-serial | [D-Modem/hardware](https://github.com/D-Modem/hardware) | The board family. For the repository, write "the hardware repository" |
 | dmodem-login | [D-Modem/login](https://github.com/D-Modem/login) | The program: the login, the menu and the LDAP provider. For the repository, write "the login repository" |
 | bbs | [D-Modem/bbs](https://github.com/D-Modem/bbs) | |
-| go3270 | [D-Modem/go3270](https://github.com/D-Modem/go3270) | Our fork of [racingmars/go3270](https://github.com/racingmars/go3270). Go module `github.com/D-Modem/go3270`. A support library, not a core repository |
+| go-ibmterm | [D-Modem/go-ibmterm](https://github.com/D-Modem/go-ibmterm) | Our fork of [racingmars/go3270](https://github.com/racingmars/go3270), for TN3270 and TN5250. Go module `github.com/D-Modem/go-ibmterm`. A support library, not a core repository |
 | brand | [D-Modem/brand](https://github.com/D-Modem/brand) | |
 
 Link to a repository with its full URL, `https://github.com/D-Modem/<repo>`.
@@ -45,7 +45,9 @@ Then the link operates from all repositories, the wiki and the Pages sites.
 | --- | --- |
 | D-Modem-RE | D-Modem |
 | dmodem-android, D-Modem for Android | the D-Modem app |
-| racingmars/go3270 (for our copy) | D-Modem/go3270 |
+| racingmars/go3270 (for our copy) | D-Modem/go-ibmterm |
+| go3270, D-Modem/go3270 (the old name of our fork) | go-ibmterm, D-Modem/go-ibmterm |
+| clang-dos (the toolchain package, `share/clang-dos`, `CLANG_DOS`) | clang-retro (`share/clang-retro`, `CLANG_RETRO`) |
 | modemmenu | dmodem-login |
 | D-Modem/menu, the menu repository | D-Modem/login, the login repository |
 
