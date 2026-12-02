@@ -2,6 +2,8 @@
 
 # D-Modem brand
 
+[![part of D-Modem suite](https://raw.githubusercontent.com/D-Modem/brand/main/badges/d-modem-suite.svg)](https://github.com/D-Modem)
+
 Logos, colours, type, the naming guide and the shared website theme for the D-Modem organization.
 
 <img src="avatar/org-avatar.png" width="160" alt="D-Modem org avatar"> <img src="avatar/mark.png" width="160" alt="D-Modem mark on a transparent background">

@@ -10,6 +10,8 @@ docs in ASD-STE100 Simplified Technical English ([STYLE.md](STYLE.md)).
 
 # <name>
 
+[![part of D-Modem suite](https://raw.githubusercontent.com/D-Modem/brand/main/badges/d-modem-suite.svg)](https://github.com/D-Modem)
+
 <one line: what it is>
 
 <two or three sentences: what it does and for whom>
