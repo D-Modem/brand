@@ -12,7 +12,10 @@
 #     page) comes from GitHub, its raw file;
 #   - a link that leaves docs/ (../LICENSE, ../src/x.go, a README link to
 #     a file beside it) goes to the file on GitHub instead, as repo_url
-#     in mkdocs.yml names it, unless it is to one of those pages.
+#     in mkdocs.yml names it, unless it is to one of those pages;
+#   - a GitHub alert (a blockquote that starts with [!NOTE], [!TIP],
+#     [!IMPORTANT], [!WARNING] or [!CAUTION]) becomes an admonition of
+#     the theme, so that it shows as a box on the site too.
 #
 #   python3 site_docs.py REPO_DIR
 import glob
@@ -24,6 +27,16 @@ import sys
 LINK_RE = re.compile(r"(\]\()([^)\s]+)(\))")
 IMG_RE = re.compile(r"(!\[[^\]]*\]\()([^)\s]+)(\))")
 SRC_RE = re.compile(r"(<img\b[^>]*?\bsrc=\")([^\"]+)(\")")
+ALERT_RE = re.compile(r"^([ \t]*)>[ \t]?\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][ \t]*$")
+FENCE_RE = re.compile(r"^[ \t]*(```|~~~)")
+# GitHub's alert types as the theme's admonition types, with GitHub's titles
+ALERTS = {
+    "NOTE": ("note", "Note"),
+    "TIP": ("tip", "Tip"),
+    "IMPORTANT": ("info", "Important"),
+    "WARNING": ("warning", "Warning"),
+    "CAUTION": ("danger", "Caution"),
+}
 
 
 def config(repo):
@@ -94,11 +107,44 @@ def site_link(target, page, extra, blob):
     return new + ("#" + frag if frag else "")
 
 
+def alerts(text):
+    """The GitHub alerts of a page as admonitions; code blocks stay as they are."""
+    lines = text.split("\n")
+    out = []
+    fence = None
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        f = FENCE_RE.match(line)
+        if f:
+            fence = None if fence == f.group(1) else (fence or f.group(1))
+        m = None if fence else ALERT_RE.match(line)
+        if not m:
+            out.append(line)
+            i += 1
+            continue
+        indent = m.group(1)
+        kind, title = ALERTS[m.group(2)]
+        out.append('%s!!! %s "%s"' % (indent, kind, title))
+        body = re.compile(r"^" + re.escape(indent) + r">[ \t]?(.*)$")
+        i += 1
+        while i < len(lines):
+            b = body.match(lines[i])
+            if not b:
+                break
+            out.append(indent + "    " + b.group(1) if b.group(1).strip() else "")
+            i += 1
+        if i < len(lines) and lines[i].strip():
+            out.append("")
+    return "\n".join(out)
+
+
 def rewrite(text, page, extra, blob):
     raw = blob.replace("/blob/", "/raw/", 1)
     image = lambda m: m.group(1) + site_image(m.group(2), page, raw) + m.group(3)
     text = SRC_RE.sub(image, IMG_RE.sub(image, text))
-    return LINK_RE.sub(lambda m: m.group(1) + site_link(m.group(2), page, extra, blob) + m.group(3), text)
+    text = LINK_RE.sub(lambda m: m.group(1) + site_link(m.group(2), page, extra, blob) + m.group(3), text)
+    return alerts(text)
 
 
 def main():
