@@ -27,6 +27,9 @@ REPOS = {
     "login":    dict(book="Green", color=BOOK["Green"][1], icon="menu",
                      tag="User login and management for dial-up callers", sub="dmodem-login: a login, then the BBS, PPP or a shell.",
                      chips=["Go", "PAM", "LDAP", "SQL", "PPP"]),
+    "pbx":      dict(book="Purple", color=BOOK["Purple"][1], icon="pbx",
+                     tag="A phone system built for modems", sub="D-PBX: extensions, trunks and dial-up, in Go.",
+                     chips=["Go", "SIP", "V.92", "SQL", "PPP"]),
     # the Scarlet Book (SACD), one of the free ones
     "gui":      dict(book="Scarlet", color="#c8102e", icon="gui",
                      tag="D-Modem on the desktop", sub="Native GUIs for the modem, its terminal and fax.",
@@ -197,6 +200,15 @@ def icon(kind, c):
 <text x="56" y="172" font-family="{FONT}" font-size="22" fill="{DIM}">2) PPP</text>
 <text x="56" y="206" font-family="{FONT}" font-size="22" fill="{DIM}">3) Shell</text>
 '''
+    if kind == "pbx":
+        # a switchboard: a panel of jacks, two of them joined by patch cords
+        jacks = "".join(f'<circle cx="{x}" cy="{y}" r="13" stroke="{c}" stroke-width="8" fill="none"/>'
+                        for y in (118, 182) for x in (78, 126, 174, 222))
+        return f'''<rect x="30" y="60" width="240" height="180" rx="18" stroke="{c}" {sw} filter="url(#glow)"/>
+<text x="150" y="100" text-anchor="middle" font-family="{FONT}" font-weight="800" font-size="22" fill="{INK}">PBX</text>
+{jacks}
+<path d="M78 131 C78 230 174 230 174 195" stroke="{INK}" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M126 131 C126 160 222 140 222 169" stroke="{c}" stroke-width="7" fill="none" stroke-linecap="round"/>'''
     if kind == "books":
         # the six Rainbow Books standing on a shelf, each spine banded like a book's
         spines = ""
