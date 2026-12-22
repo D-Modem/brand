@@ -14,12 +14,11 @@ repository.
 | Yellow | CD-ROM | `#ffd23d` | [app](https://github.com/D-Modem/app) |
 | Green | CD-i | `#3ddc84` | [login](https://github.com/D-Modem/login) |
 | Blue | CD Extra | `#3d8bff` | [bbs](https://github.com/D-Modem/bbs) |
-| Purple | DDCD | `#a66bff` | Free |
+| Purple | DDCD | `#a66bff` | [pbx](https://github.com/D-Modem/pbx) |
 | Scarlet | SACD | `#c8102e` | [gui](https://github.com/D-Modem/gui) |
 | White | Video CD | `#f2f4fa` | [brand](https://github.com/D-Modem/brand) |
 
-Purple (DDCD) and Beige (Photo CD) are available for a future core
-repository. A support library, for example
+Beige (Photo CD) is available for a future core repository. A support library, for example
 [go-ibmterm](https://github.com/D-Modem/go-ibmterm), does not get a Book.
 
 Neutrals: background `#0a0f1c`, panel `#121a2e`, text `#e8f0ff`, muted

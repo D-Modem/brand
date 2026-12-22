@@ -88,6 +88,8 @@
 .md-typeset .suite-home .grid.cards > ul > li:has(> p:first-child a[href^="https://github.com/D-Modem/login"]) { border-left-color: #3ddc84; }
 .md-typeset .suite-home a[href^="https://github.com/D-Modem/bbs"], .md-typeset .suite-home a[href^="https://d-modem.github.io/bbs/"] { color: #3d8bff; }
 .md-typeset .suite-home .grid.cards > ul > li:has(> p:first-child a[href^="https://github.com/D-Modem/bbs"]) { border-left-color: #3d8bff; }
+.md-typeset .suite-home a[href^="https://github.com/D-Modem/pbx"], .md-typeset .suite-home a[href^="https://d-modem.github.io/pbx/"] { color: #a66bff; }
+.md-typeset .suite-home .grid.cards > ul > li:has(> p:first-child a[href^="https://github.com/D-Modem/pbx"]) { border-left-color: #a66bff; }
 .md-typeset .suite-home a[href^="https://github.com/D-Modem/gui"], .md-typeset .suite-home a[href^="https://d-modem.github.io/gui/"] { color: #c8102e; }
 .md-typeset .suite-home .grid.cards > ul > li:has(> p:first-child a[href^="https://github.com/D-Modem/gui"]) { border-left-color: #c8102e; }
 .md-typeset .suite-home a[href^="https://github.com/D-Modem/brand"], .md-typeset .suite-home a[href^="https://d-modem.github.io/brand/"] { color: #f2f4fa; }
