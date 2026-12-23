@@ -20,7 +20,7 @@ behind it is a QAM constellation.
 | `social/<repo>.png` (1280×640) | GitHub social preview for each repo; `social/suite.png` for the organization |
 | `banner/<repo>.png` (1280×320), `@2x` (2560×640) | README header for each repo; `banner/suite.png` for the org profile and website |
 | `app-icon/ic_launcher.svg`, `play-store.png` (512px) | Android app launcher icon and Play Store icon |
-| `boot/*.png` | D-PBX boot menu backgrounds for the installer CD and an installed system ([docs/boot.md](docs/boot.md)) |
+| `boot/*.png`, `boot/splash.bmp` | D-PBX boot menu backgrounds for the installer CD and an installed system, and the UEFI boot splash ([docs/boot.md](docs/boot.md)) |
 | `badges/*.svg` | README badges, for example "powered by D-Modem" ([docs/badges.md](docs/badges.md)) |
 | `buttons/*.png`, `*.gif` (88×31) | Web buttons: "powered by D-Modem", "dial in" and D-Modem ([docs/buttons.md](docs/buttons.md)) |
 
@@ -38,7 +38,7 @@ The documentation is also a website, [d-modem.github.io/brand](https://d-modem.g
 - [README template](docs/readme-template.md): the landing page that the README of each repository follows
 - [Palette, type and the app icon](docs/palette.md)
 - [Assets](docs/assets.md): previews, upload to GitHub, how to generate the images again
-- [Bootloader backgrounds](docs/boot.md): the D-PBX boot menu backgrounds and their SYSLINUX and GRUB settings
+- [Bootloader backgrounds](docs/boot.md): the D-PBX boot menu backgrounds, the UEFI boot splash and their settings
 - [GitHub badges](docs/badges.md): README badges, for example "powered by D-Modem"
 - [88x31 buttons](docs/buttons.md): web buttons for your site, and how to make them again
 - [Sites](docs/sites.md): the shared theme and workflow of the GitHub Pages site of each repository

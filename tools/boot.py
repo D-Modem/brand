@@ -9,9 +9,13 @@ Writes boot/<kind>-<W>x<H>.svg and .png for each kind and size:
            1024x768    GRUB on a 4:3 screen
            640x480     SYSLINUX vesamenu (BIOS boot of the CD); it needs this exact size
 
-    python3 tools/boot.py && node tools/render.js boot/*.svg
+    python3 tools/boot.py && node tools/render.js boot/*.svg && python3 tools/bmp.py boot/splash.png
 
 The middle of each picture is empty: the bootloader draws its menu there (docs/boot.md).
+
+It also writes boot/splash.svg, the UEFI boot splash: the mark and the name on black, small
+enough for a 640x480 screen. tools/bmp.py converts its PNG to boot/splash.bmp for the kernel
+image (docs/boot.md#uefi-boot-splash).
 """
 import os, sys
 
@@ -91,8 +95,27 @@ def background(kind, W, H):
 </svg>'''
 
 
+def splash(W=560, H=240):
+    """Return the SVG of the UEFI boot splash.
+
+    W, H: the size in pixels. The UEFI stub draws it in the middle of a black screen, so the
+    background is black and the size fits the smallest screen mode (640x480).
+    """
+    c = gen.REPOS["pbx"]["color"]
+    m = 150
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
+{gen.defs(c, W, H)}
+<rect width="{W}" height="{H}" fill="#000000"/>
+<g transform="translate(24 {(H - m) / 2 - 12})">{gen.mark(m, bg=False)}</g>
+<text x="186" y="{H / 2 + 14}" font-family="{FONT}" font-weight="800" font-size="84" fill="{INK}">D-PBX</text>
+<path d="{gen.wave_path(186, W - 30, H / 2 + 52, 6, 9, 0.5)}" fill="none" stroke="{c}" stroke-opacity="0.8" stroke-width="3"/>
+</svg>'''
+
+
 def main():
-    """Write each background SVG to boot/."""
+    """Write each background SVG and the splash SVG to boot/."""
+    gen.write("boot/splash.svg", splash())
+    print("boot/splash.svg")
     for kind in KINDS:
         for W, H in SIZES:
             gen.write(f"boot/{kind}-{W}x{H}.svg", background(kind, W, H))
