@@ -62,9 +62,36 @@ same values in the `grub.cfg` of the CD:
     set menu_color_normal=white/black
     set menu_color_highlight=black/magenta
 
+## UEFI boot splash
+
+The power-on logo of a PC is in the firmware of the board. An installer
+does not change it. D-PBX shows its own logo after that logo: the
+kernel boots as a unified kernel image (UKI), and the image has
+`boot/splash.bmp` in its `.splash` section. The UEFI stub
+(systemd-efistub) shows the splash in the middle of a black screen
+until the kernel starts.
+
+![The UEFI boot splash](../boot/splash.png)
+
+The splash is 560x240, thus it fits a 640x480 screen. UEFI reads only
+uncompressed BMP, thus the file is a 24-bit BMP.
+
+On Alpine, install `systemd-efistub` and `ukify`, then make the image:
+
+    ukify build \
+      --linux=/boot/vmlinuz-lts \
+      --initrd=/boot/initramfs-lts \
+      --cmdline=@/etc/kernel/cmdline \
+      --splash=/usr/share/d-pbx/splash.bmp \
+      --output=/boot/efi/EFI/Linux/d-pbx.efi
+
+A BIOS machine has no UEFI stub. There, the boot menu picture is the
+logo.
+
 ## Make the pictures again
 
-    python3 tools/boot.py && node tools/render.js boot/*.svg
+    python3 tools/boot.py && node tools/render.js boot/*.svg && python3 tools/bmp.py boot/splash.png
 
-`tools/boot.py` writes the SVG files. The colors come from the Purple
+`tools/boot.py` writes the SVG files. `tools/bmp.py` converts the
+splash PNG to BMP. The colors come from the Purple
 Book of `pbx` in `tools/gen.py`.
