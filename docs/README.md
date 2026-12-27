@@ -8,4 +8,4 @@
 - [GitHub badges](badges.md): README badges, for example "powered by D-Modem"
 - [88x31 buttons](buttons.md): web buttons for your site, and how to make them again
 - [Sites](sites.md): the shared theme and workflow of the GitHub Pages site of each repository
-- [Documentation style](STYLE.md): the rules for ASD-STE100 Simplified Technical English
+- [Documentation style](STYLE.md): the rules for Simplified Technical English
